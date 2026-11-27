@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shift Ledger</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Shift Ledger</h1>
+      <p>Track hours and estimated gross pay.</p>
+    </header>
+    <section class="totals" aria-label="Totals for selected dates">
+      <div><span>Hours worked</span><strong id="hours">0.00</strong></div>
+      <div><span>Gross pay (CAD)</span><strong id="gross">$0.00</strong></div>
+    </section>
+    <section class="panel">
+      <h2>Add a shift</h2>
+      <form id="add">
+        <label>Date<input name="day" type="date" required></label>
+        <label>Minutes worked<input name="minutes" type="number" min="1" max="1440" placeholder="240" required></label>
+        <label>Hourly rate (CAD)<input name="rate" type="number" min="0.01" max="1000" step="0.01" placeholder="17.95" required></label>
+        <label>Note<input name="note" maxlength="120" placeholder="Optional"></label>
+        <button>Add shift</button>
+      </form>
+    </section>
+    <section class="panel">
+      <h2>Shift history</h2>
+      <form id="filter">
+        <label>From<input name="from" type="date"></label>
+        <label>To<input name="to" type="date"></label>
+        <button>Filter</button>
+        <button class="secondary" type="button" id="clear">Clear</button>
+      </form>
+      <p id="status" role="status"></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Date</th><th scope="col">Hours</th><th scope="col">Rate</th><th scope="col">Note</th><th scope="col">Action</th></tr></thead>
+          <tbody id="shifts"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
